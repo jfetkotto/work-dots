@@ -1,0 +1,158 @@
+# Black Metal (Mayhem)
+# Darkness, cold, and raw power. Inspired by the corpse-paint
+# aesthetic of Norwegian black metal — pitch black backgrounds,
+# bone-white foreground, frost-blue keywords, blood-red errors.
+
+"attribute"                         = { fg = "bone" }
+"comment"                           = { fg = "ash", modifiers = ["italic"] }
+"constant"                          = { fg = "frost" }
+"constant.character"                = { fg = "bone" }
+"constant.character.escape"         = { fg = "blood_dim" }
+"constant.numeric"                  = { fg = "blood_dim" }
+"constructor"                       = { fg = "ice" }
+"function"                          = { fg = "ice" }
+"function.builtin"                  = { fg = "ice", modifiers = ["italic"] }
+"function.macro"                    = { fg = "frost_bright" }
+"keyword"                           = { fg = "corpse", modifiers = ["bold"] }
+"keyword.control"                   = { fg = "corpse" }
+"keyword.control.conditional"       = { fg = "corpse", modifiers = ["italic"] }
+"keyword.control.return"            = { fg = "blood", modifiers = ["bold"] }
+"keyword.directive"                 = { fg = "rust" }
+"keyword.function"                  = { fg = "corpse", modifiers = ["bold"] }
+"keyword.operator"                  = { fg = "corpse" }
+"keyword.storage"                   = { fg = "corpse" }
+"label"                             = { fg = "frost" }
+"namespace"                         = { fg = "ash_light" }
+"operator"                          = { fg = "bone_bright" }
+"punctuation"                       = { fg = "ash_light" }
+"punctuation.bracket"               = { fg = "bone" }
+"punctuation.delimiter"             = { fg = "ash_light" }
+"special"                           = { fg = "frost" }
+"string"                            = { fg = "parchment" }
+"string.regexp"                     = { fg = "rust" }
+"string.special"                    = { fg = "frost" }
+"type"                              = { fg = "frost_bright" }
+"type.builtin"                      = { fg = "frost_bright", modifiers = ["italic"] }
+"variable"                          = { fg = "bone" }
+"variable.builtin"                  = { fg = "bone", modifiers = ["italic"] }
+"variable.other.member"             = { fg = "bone_dim" }
+"variable.parameter"                = { fg = "bone", modifiers = ["italic"] }
+
+# Markup
+"markup.bold"                       = { fg = "bone_bright", modifiers = ["bold"] }
+"markup.heading"                    = { fg = "corpse", modifiers = ["bold"] }
+"markup.heading.1"                  = { fg = "corpse", modifiers = ["bold"] }
+"markup.heading.2"                  = { fg = "ice", modifiers = ["bold"] }
+"markup.heading.3"                  = { fg = "frost_bright", modifiers = ["bold"] }
+"markup.italic"                     = { fg = "bone_bright", modifiers = ["italic"] }
+"markup.link.text"                  = { fg = "frost" }
+"markup.link.url"                   = { fg = "parchment", modifiers = ["underlined"] }
+"markup.list"                       = { fg = "bone" }
+"markup.raw"                        = { fg = "parchment" }
+"markup.raw.inline"                 = { fg = "parchment" }
+"markup.strikethrough"              = { modifiers = ["crossed_out"] }
+
+# Diff
+"diff.plus"                         = { fg = "grave_green" }
+"diff.minus"                        = { fg = "blood" }
+"diff.delta"                        = { fg = "rust" }
+
+# Diagnostics
+"diagnostic"                        = { modifiers = ["underlined"] }
+"diagnostic.error"                  = { fg = "blood", modifiers = ["underlined"] }
+"diagnostic.warning"                = { fg = "rust", modifiers = ["underlined"] }
+"diagnostic.info"                   = { fg = "frost", modifiers = ["underlined"] }
+"diagnostic.hint"                   = { fg = "ash_light", modifiers = ["underlined"] }
+"diagnostic.unnecessary"            = { modifiers = ["dim"] }
+"diagnostic.deprecated"             = { modifiers = ["crossed_out"] }
+
+# UI chrome
+"ui.background"                     = { bg = "abyss" }
+"ui.background.separator"           = { fg = "void_bright" }
+"ui.cursor"                         = { fg = "abyss", bg = "bone_bright" }
+"ui.cursor.insert"                  = { fg = "abyss", bg = "ice" }
+"ui.cursor.match"                   = { fg = "abyss", bg = "frost_bright" }
+"ui.cursor.primary"                 = { fg = "abyss", bg = "bone_bright" }
+"ui.cursor.primary.insert"          = { fg = "abyss", bg = "ice" }
+"ui.cursor.select"                  = { fg = "abyss", bg = "corpse" }
+"ui.debug"                          = { fg = "rust" }
+"ui.gutter"                         = { bg = "abyss" }
+"ui.gutter.selected"                = { bg = "shadow" }
+"ui.help"                           = { fg = "bone", bg = "void" }
+"ui.highlight"                      = { bg = "shadow", modifiers = ["bold"] }
+"ui.highlight.frameline"            = { bg = "shadow" }
+"ui.linenr"                         = { fg = "ash", bg = "abyss" }
+"ui.linenr.selected"                = { fg = "ash_light", bg = "abyss", modifiers = ["bold"] }
+"ui.menu"                           = { fg = "bone", bg = "void" }
+"ui.menu.scroll"                    = { fg = "ash", bg = "void" }
+"ui.menu.selected"                  = { fg = "abyss", bg = "corpse" }
+"ui.picker.header.column"           = { fg = "frost" }
+"ui.picker.header.column.active"    = { fg = "ice", modifiers = ["bold", "underlined"] }
+"ui.popup"                          = { fg = "bone", bg = "void" }
+"ui.popup.info"                     = { fg = "bone", bg = "void" }
+"ui.selection"                      = { bg = "shadow" }
+"ui.selection.primary"              = { bg = "shadow_bright" }
+"ui.statusline"                     = { fg = "bone_dim", bg = "void" }
+"ui.statusline.inactive"            = { fg = "ash", bg = "void" }
+"ui.statusline.insert"              = { fg = "abyss", bg = "ice" }
+"ui.statusline.normal"              = { fg = "abyss", bg = "corpse" }
+"ui.statusline.select"              = { fg = "abyss", bg = "frost" }
+"ui.statusline.separator"           = { fg = "ash", bg = "void" }
+"ui.text"                           = { fg = "bone" }
+"ui.text.focus"                     = { fg = "bone_bright", modifiers = ["bold"] }
+"ui.text.inactive"                  = { fg = "ash" }
+"ui.text.info"                      = { fg = "frost" }
+"ui.virtual"                        = { fg = "ash" }
+"ui.virtual.indent-guide"           = { fg = "void_bright" }
+"ui.virtual.inlay-hint"             = { fg = "ash", bg = "abyss" }
+"ui.virtual.inlay-hint.parameter"   = { fg = "ash", modifiers = ["italic"] }
+"ui.virtual.inlay-hint.type"        = { fg = "ash", modifiers = ["italic"] }
+"ui.virtual.jump-label"             = { fg = "blood_dim", modifiers = ["bold"] }
+"ui.virtual.ruler"                  = { bg = "shadow" }
+"ui.virtual.whitespace"             = { fg = "void_bright" }
+"ui.virtual.wrap"                   = { fg = "ash" }
+"ui.window"                         = { fg = "void_bright" }
+
+# Severity icons
+"error"                             = { fg = "blood" }
+"warning"                           = { fg = "rust" }
+"info"                              = { fg = "frost" }
+"hint"                              = { fg = "ash_light" }
+
+[palette]
+# ── Abyss ─────────────────────────────────────────────────────────────────────
+# Deep background blacks — the void between the trees
+abyss         = "#080808"   # main editor background
+shadow        = "#111111"   # selections, current-line highlight
+shadow_bright = "#1c1c1c"   # primary selection
+void          = "#0c0c0c"   # panels, popups, statusline
+void_bright   = "#282828"   # borders, indent guides, virtual chars
+
+# ── Ash ───────────────────────────────────────────────────────────────────────
+# Cold grays — frostbitten bark and frozen ash
+ash           = "#383838"   # comments, inactive line numbers
+ash_light     = "#585050"   # namespace, subtle punctuation
+grave_green   = "#385040"   # diff additions (muted, lichened stone)
+
+# ── Bone ──────────────────────────────────────────────────────────────────────
+# Off-white foreground — the corpse-paint palette
+bone_dim      = "#807870"   # member variables, secondary text
+bone          = "#b0a898"   # default foreground
+bone_bright   = "#d0c8b4"   # active/bright foreground, operators
+
+# ── Corpse ────────────────────────────────────────────────────────────────────
+# Cold steel blue-gray — the hue of frozen sky and corpse-paint shadow
+corpse        = "#7888a0"   # keywords (the dominant accent)
+frost         = "#587080"   # types, constants, secondary accent
+frost_bright  = "#6888a0"   # bright types, function.macro
+ice           = "#80a0b8"   # functions, bright interactive elements
+
+# ── Blood ─────────────────────────────────────────────────────────────────────
+# Dark reds — the only warmth in the cold
+blood         = "#701818"   # errors, diff minus, return keyword
+blood_dim     = "#983828"   # numbers, escape chars, jump labels
+rust          = "#784828"   # warnings, directives, regexp strings
+
+# ── Parchment ─────────────────────────────────────────────────────────────────
+# Aged, yellowed — string literals like words on old skin
+parchment     = "#706048"   # string literals

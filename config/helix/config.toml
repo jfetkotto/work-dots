@@ -1,0 +1,31 @@
+theme = "zenbones"
+
+[editor]
+true-color = true
+color-modes = true
+line-number = "relative"
+rulers = [80]
+bufferline = "multiple"
+scrolloff = 5
+gutters = ["diff", "spacer", "line-numbers", "spacer", "diagnostics"]
+
+[editor.statusline]
+left = ["mode", "spinner", "file-name", "version-control", "read-only-indicator", "file-modification-indicator"]
+right = ["file-type", "file-encoding", "diagnostics", "selections", "register", "position-percentage", "position"]
+
+[editor.lsp]
+display-inlay-hints = true
+
+[editor.whitespace.render]
+space = "none"
+newline = "none"
+tab = "all"
+
+[editor.indent-guides]
+render = true
+character = "|"
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"

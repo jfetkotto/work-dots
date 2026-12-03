@@ -1,0 +1,7 @@
+[language-server.sigils]
+command = "sigils"
+
+[[language]]
+name = "verilog"
+language-servers = ["sigils"]
+roots = [".sigils.json"]
