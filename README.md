@@ -1,6 +1,6 @@
 # dots
 
-Personal configs for kitty and helix.
+Personal configs for kitty, helix, and mitos.
 
 ## Install
 
@@ -17,5 +17,6 @@ so edits in either place land in the repo. Existing files are moved to
 
 - `config/kitty`: kitty.conf, themes, and the kitten scripts (resize_pane, tab_bar, tab_chooser)
 - `config/helix`: config, languages, themes
+- `config/mitos`: config, languages, themes, snippets (migrated from helix)
 
 Requires Hack Nerd Font Mono for kitty.

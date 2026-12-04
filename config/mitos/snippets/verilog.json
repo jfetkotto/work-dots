@@ -1,0 +1,22 @@
+{
+  "dff_nocg_norst": {
+    "prefix": "dff_nocg_norst",
+    "body": [
+      "always_ff @(posedge ${1:clk})",
+      "\t${2:q} <= ${3:d};",
+      "$0"
+    ]
+  },
+
+  "dff_cg_norst": {
+    "prefix": "dff_cg_norst",
+    "body": [
+      "always_ff @(posedge ${1:clk})",
+      "\tif (${2:cg})",
+      "\t\t${3:q} <= ${4:d};",
+      "\telse",
+      "\t\t$3 <= $3;",
+      "$0"
+    ]
+  }
+}
