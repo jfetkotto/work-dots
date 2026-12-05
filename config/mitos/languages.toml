@@ -5,3 +5,8 @@ command = "sigils"
 name = "verilog"
 language-servers = ["sigils"]
 roots = [".sigils.yaml"]
+
+[[language]]
+name = "systemverilog"
+language-servers = ["sigils"]
+roots = [".sigils.yaml"]
