@@ -80,7 +80,7 @@
 "ui.cursorcolumn.primary" = { bg = "bg_cursorline" }
 
 "ui.selection" = { bg = "bg_sel_dim" }
-"ui.selection.primary" = { bg = "bg_sel" }
+"ui.selection.primary" = { bg = "sel_primary" }
 
 "ui.gutter" = { bg = "bg" }
 "ui.linenr" = { fg = "gray_dim" }
@@ -138,6 +138,7 @@ bg_light = "#f7f5f4"
 bg_status = "#e3dedc"
 bg_cursorline = "#e8e4e2"
 bg_sel = "#cbd9e3"
+sel_primary = "#f0d9a8"
 bg_sel_dim = "#dde3e7"
 bg_border = "#cfc1ba"
 fg = "#2c363c"

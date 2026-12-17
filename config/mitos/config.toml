@@ -3,6 +3,9 @@ theme = "zenbones"
 [editor]
 line-number = "relative"
 
+[keys.normal]
+esc = ["collapse_selection", "keep_primary_selection"]
+
 [editor.statusline]
 left = ["mode", "spinner", "file-name", "branch", "read-only-indicator", "file-modification-indicator"]
 right = ["file-type", "file-encoding", "diagnostics", "selections", "register", "position-percentage", "position"]
