@@ -21,6 +21,29 @@ so edits in either place land in the repo. Existing files are moved to
 - `config/omf`: Oh My Fish bundle, channel, theme, and the custom `myfish` prompt theme
 - `config/mitos`: config, languages, themes, snippets (migrated from helix)
 
-Requires Hack Nerd Font Mono for kitty. Oh My Fish itself is not stored here:
-install it first (it writes `fish/conf.d/omf.fish`), then run `omf install`
-to fetch the bundle.
+Requires Hack Nerd Font Mono for kitty.
+
+## Fish and Oh My Fish
+
+Oh My Fish itself is not stored here, so install it before linking the config.
+On a fresh machine, run these in order:
+
+    brew install fish
+    curl https://raw.githubusercontent.com/oh-my-fish/oh-my-fish/master/bin/install | fish
+    git clone git@github.com:jfetkotto/work-dots.git ~/proj/work-dots
+    cd ~/proj/work-dots
+    ./install.sh
+    fish -c 'omf install'
+    fish -c 'omf theme myfish'
+
+1. The Oh My Fish installer creates `~/.local/share/omf`, `~/.config/omf` and
+   `~/.config/fish/conf.d/omf.fish`.
+2. `./install.sh` then backs up the default `~/.config/omf/*` and
+   `~/.config/fish/config.fish` to `.bak` and symlinks the versions in this repo.
+3. `omf install` fetches the bundle, and `omf theme myfish` activates the custom
+   prompt theme (its source is `config/omf/themes/myfish/fish_prompt.fish`).
+
+To make fish your login shell, add it to `/etc/shells` and switch:
+
+    echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells
+    chsh -s /opt/homebrew/bin/fish
