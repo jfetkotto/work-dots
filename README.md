@@ -4,8 +4,8 @@ Personal configs for kitty, helix, mitos, and fish (with Oh My Fish).
 
 ## Install
 
-    git clone <repo-url> ~/proj/dots
-    cd ~/proj/dots
+    git clone git@github.com:jfetkotto/work-dots.git ~/proj/work-dots
+    cd ~/proj/work-dots
     ./install.sh --dry-run   # preview
     ./install.sh
 
