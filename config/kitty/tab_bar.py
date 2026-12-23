@@ -1,20 +1,15 @@
 # tmux-style tab bar: " λ " on the left, window names, status-right on the right.
 # Colours mirror the tmux config (colour01 red, colour02 green, colour04 blue,
-# colour06 cyan) using the values from current-theme.conf.
+# colour06 cyan) and are read from the active kitty theme on every draw.
 
 import os
 import platform
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from kitty.fast_data_types import Screen, add_timer
-from kitty.tab_bar import DrawData, ExtraData, TabBarData
-
-BG = 0x1C1917
-RED = 0xDE6E7C
-GREEN = 0x819B69
-BLUE = 0x6099C0
-CYAN = 0x66A5AD
+from kitty.fast_data_types import Screen, add_timer, get_options
+from kitty.tab_bar import DrawData, ExtraData, TabBarData, as_rgb
+from kitty.utils import color_as_int
 
 LONDON = ZoneInfo("Europe/London")
 HOST = platform.node()
@@ -23,8 +18,10 @@ _timer_started = False
 LOG = os.path.expanduser("~/.config/kitty/tab_bar.log")
 
 
-def _rgb(value: int) -> int:
-    return (value << 8) | 2
+def _theme_colours() -> tuple[int, int, int, int, int]:
+    opts = get_options()
+    colours = (opts.background, opts.color1, opts.color2, opts.color4, opts.color6)
+    return tuple(as_rgb(color_as_int(c)) for c in colours)
 
 
 def _refresh_clock(timer_id=None) -> None:
@@ -48,13 +45,13 @@ def _start_timer() -> None:
         add_timer(_refresh_clock, 5.0, True)
 
 
-def _status_segments(tab: TabBarData) -> list[tuple[int, str]]:
+def _status_segments(red: int, cyan: int, blue: int) -> list[tuple[int, str]]:
     now = datetime.now()
     london = datetime.now(LONDON)
     segments = [
-        (RED, f" {HOST} //"),
-        (CYAN, f" {now.strftime('%b %d %Y')} //"),
-        (BLUE, f" {london.strftime('%H:%M')} "),
+        (red, f" {HOST} //"),
+        (cyan, f" {now.strftime('%b %d %Y')} //"),
+        (blue, f" {london.strftime('%H:%M')} "),
     ]
     return segments
 
@@ -82,16 +79,17 @@ def draw_tab(
     extra_data: ExtraData,
 ) -> int:
     _start_timer()
+    bg, red, green, blue, cyan = _theme_colours()
     cursor = screen.cursor
-    cursor.bg = _rgb(BG)
+    cursor.bg = bg
     cursor.bold = False
     cursor.italic = False
 
     if index == 1:
-        cursor.fg = _rgb(BLUE)
+        cursor.fg = blue
         screen.draw(" λ ")
 
-    segments = _status_segments(tab)
+    segments = _status_segments(red, cyan, blue)
     width = sum(len(text) for _, text in segments)
 
     # Reserve room for the lambda and the status so long tab names get
@@ -101,7 +99,7 @@ def draw_tab(
     available = screen.columns - width - screen.cursor.x
     limit = max(min(max_title_length, share, available), 4)
 
-    cursor.fg = _rgb(RED if tab.is_active else GREEN)
+    cursor.fg = red if tab.is_active else green
     title = f" {tab.title} "
     if len(title) > limit:
         title = title[: limit - 2] + "… "
@@ -110,10 +108,10 @@ def draw_tab(
     if is_last:
         target = screen.columns - width
         if target >= screen.cursor.x:
-            cursor.bg = _rgb(BG)
+            cursor.bg = bg
             screen.draw(" " * (target - screen.cursor.x))
             for colour, text in segments:
-                cursor.fg = _rgb(colour)
+                cursor.fg = colour
                 screen.draw(text)
 
     return screen.cursor.x
